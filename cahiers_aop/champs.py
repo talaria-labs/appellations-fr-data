@@ -386,12 +386,17 @@ def roles_cepages(b):
 CEPAGE_UNIQUE = re.compile(r"\bissus?\s+(?:exclusivement\s+)?du\s+c[ée]page\s+([a-zà-ÿœ][a-zà-ÿœ'’\- ]{1,30}?)(?:\s+(N|B|G|Rs|Rg))?\s*[.;]")
 
 
+# « Les vins rouges et rosés sont issus … gamay N. Les vins blancs sont issus … » (Mâcon) : une phrase par couleur,
+# sans alinéa ; chaque phrase ouvre son bloc.
+PHRASE_COULEUR = re.compile(r"(?<=[.;])\s(?=Les vins (?:(?:tranquilles?|blancs?|rouges?|ros[ée]s?|gris|et|ou)[ ,]+)*(?:blancs?|rouges?|ros[ée]s?|gris) sont issus\b)")
+
+
 def encepagement(txt, types_par_couleur=None):
     s1 = sous(txt, 1) or txt
     if cellules := tableau_cellules(s1):
         return cellules
     p = plat(s1)
-    blocs = re.split(r'\s(?=[a-h]\)\s*[-–]?\s)', p)
+    blocs = [phrase for b in re.split(r'\s(?=[a-h]\)\s*[-–]?\s)', p) for phrase in PHRASE_COULEUR.split(b)]
     out = []
     for b in blocs:
         if not re.search(r'c[ée]page', b, re.I):
@@ -516,10 +521,13 @@ def _f(x):
 
 # « Dénomination » commence une entrée seulement avec sa majuscule : « dénominations … » en minuscule continue
 # l'en-tête précédent (Bourgogne : « … à l'exception des / dénominations géographiques complémentaires … »).
-DEBUT = re.compile(r'^(?:Vins?\b|AOC\b|AOP\b|Mention\b|(?-i:D)[ée]nomination|Appellation|Les vins|Mo[ûu]ts|Pour les vins)', re.I)
+DEBUT = re.compile(r'^(?:Vins?\b|AOC\b|AOP\b|Mention\b|(?-i:D)[ée]nomination|Appellation|(?-i:Vignes (?:en|à partir|dont))|Les vins|Mo[ûu]ts|Pour les vins)', re.I)
 # Alinéa en début de ligne après le tableau (« b) - Pour les vignes présentant… ») : fin du tableau, jusqu’au
 # tableau suivant ; un alinéa indenté dans une cellule (Savoie : « c) - En l’absence… ») n’y met pas fin.
 APRES_TABLEAU = re.compile(r'^\s{0,2}[b-z]\)\s*[-–]\s*(?:Pour|Le|La|Les|Dans|En|Sur)\b')
+
+
+AGE_VIGNE = re.compile(r'^Vignes (?:en|à partir de la) \d+(?:[èe]me|e) feuille$')
 
 
 def table(s):
@@ -580,6 +588,8 @@ def table(s):
                 cur['rendement'], cur['butoir'] = _f(m[2]), _f(m[3])
             elif cur['butoir'] is None:
                 cur['butoir'] = _f(m[2])
+                # Tableau par âge de la vigne (Montpeyroux) : butoir centré entre « 5ème feuille » et « 6ème feuille ».
+                entre = not texte and AGE_VIGNE.match(cur['libelle']) is not None
     # Cellule fusionnée : la seconde entrée sans butoir reçoit celui de la première.
     for i, x in enumerate(out):
         suivant = out[i + 1] if i + 1 < len(out) else None

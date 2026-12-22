@@ -62,7 +62,8 @@ def rendements_couleur(champs, couleur, une_couleur=False, nom=None, appellation
         # Ligne unique : vaut pour toutes les couleurs d'une appellation propre. Lignes propres à une dénomination
         # (`lignes_propres`, posé par l'exporteur) : les couleurs du tableau sont celles de la mère (Chignin-Bergeron
         # n'est que blanc) ; seule une ligne qui nomme la couleur vaut, sinon la valeur reste au détail `rendements` ;
-        # une ligne propre sans couleur vaut toutefois pour une dénomination d'une seule couleur (Coteaux du Layon Chaume).
+        # une ligne propre sans couleur vaut toutefois pour une dénomination d'une seule couleur (Coteaux du Layon Chaume)
+        # ou dont les couleurs sont établies par ses propres lignes d'encépagement (Côtes de Provence Fréjus).
         propres = ((champs or {}).get('rendements') or {}).get('lignes_propres')
         ecartees = False
         if not propres and nom:
@@ -76,6 +77,9 @@ def rendements_couleur(champs, couleur, une_couleur=False, nom=None, appellation
             # Lignes de vins mousseux ou pétillants : pas le rendement d'une couleur de vin tranquille.
             # Appellation seulement mousseuse (Bugey Cerdon) : ses lignes restent.
             vals = [v for v in vals if not re.search(r'\b(?:mousseux|petillants?)\b', norm(v['libelle'].split(' / ')[-1]))] or vals
+        # Tableau par âge de la vigne (Montpeyroux) : « à partir de la 6ème feuille » est le régime ordinaire ; les jeunes
+        # vignes et les densités dérogatoires (« dont la densité est … inférieure ») sont des conditions particulières.
+        vals = [v for v in vals if re.match(r'vignes a partir de la \d+(?:eme|e) feuille$', norm(v['libelle']))] or vals
         # Lignes de jeunes vignes (« Vignes en 3ème feuille ») : conditions particulières, écartées s'il reste d'autres lignes.
         vals = [v for v in vals if not re.search(r'\bfeuilles?\b', norm(v['libelle']))] or vals
         if not propres and any(v['libelle'] == 'général (énoncé en texte)' for v in vals):
@@ -421,7 +425,7 @@ def construire_lignes(export=EXPORT):
         if (champs or {}).get('portee') == 'appellation':  # n_communes d'une dénomination : celui de la mère
             aire, aire_source = aire_propre(aire, aire_source, n_com)
         for c in (sorted(couleurs & set(COULEURS), key=COULEURS.index) or [INCONNUE]):
-            rend, rd = rendements_couleur(champs, c, len(couleurs & set(COULEURS)) == 1, fiche.get('nom') or appellation['nom'], noms_appellations)
+            rend, rd = rendements_couleur(champs, c, bool(propres) or len(couleurs & set(COULEURS)) == 1, fiche.get('nom') or appellation['nom'], noms_appellations)
             qualite = {'origine_modele': sorted(origine), 'grain_appellation': ['regions', 'signe', 'delegation_inao', 'date_creation', 'surface_moy_ha', 'n_communes'],
                        'volume': 'couleur' if volumes.get(c) else 'absent',
                        'couleur_source': [s for s, ok in (('cahier', c in couleurs_cahier), ('siqo', c in app_siqo.get('couleurs', {})),
