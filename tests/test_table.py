@@ -179,6 +179,12 @@ class PorteeMereTest(unittest.TestCase):
         exporter.appliquer_portee(champs, {'via': 'mere', 'recherche': 'Coteaux du Layon'}, 'Coteaux du Layon Chaume')
         self.assertEqual(champs['rendements']['valeurs'], {})
 
+    def test_denomination_citee_avec_cru(self):
+        from cahiers_aop import exporter
+        ligne = {'libelle': 'dénominations « Cru Sainte-Victoire », « Fréjus »', 'hl_ha': 50.0}
+        self.assertEqual(exporter.lignes_de_la_denomination({'rendement': [ligne]}, 'Côtes de Provence Ste-Victoire', 'Côtes de Provence'),
+                         {'rendement': [ligne]})
+
     def test_entete_d_exclusion_sur_deux_lignes_et_alinea_apres_tableau(self):
         """Bourgogne, VIII 1° : « à l'exception des / dénominations … « Tonnerre » » reste un en-tête d'exclusion ;
         l'alinéa b) qui suit le tableau ne se colle pas à la dernière ligne."""
