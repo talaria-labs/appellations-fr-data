@@ -538,6 +538,30 @@ class RendementsTest(unittest.TestCase):
         self.assertEqual(table.rendements_couleur(rd, 'rose', nom='Cabernet d’Anjou', appellations=noms)[0]['rendement'], 60)
         self.assertIsNone(table.rendements_couleur(rd, 'rose', nom='Anjou', appellations=noms)[0]['rendement'])
 
+    def test_tableau_par_age_de_la_vigne(self):
+        from cahiers_aop import table
+        # Montpeyroux VIII 1° : butoir 45 centré entre la 5ème et la 6ème feuille ; densités dérogatoires à part.
+        s = '\n'.join(['1°- Rendement et rendement butoir', ' ' * 47 + 'Rendement', ' ' * 81 + 'Rendement butoir', '',
+                       '  Vignes en 5ème feuille'.ljust(54) + '35', ' ' * 90 + '45', 'Vignes à partir de la 6ème feuille'.ljust(54) + '42',
+                       'Vignes dont la densité est', 'supérieure ou égale à 4000', ' ' * 54 + '38'.ljust(36) + '41',
+                       'pieds/ha et strictement inférieure à', '4400 pieds par hectare'])
+        valeurs = champs.rendements(s)
+        self.assertEqual([x['hl_ha'] for x in valeurs['rendement']], [35.0, 42.0, 38.0])
+        self.assertEqual([x['hl_ha'] for x in valeurs['rendement_butoir']], [45.0, 45.0, 41.0])
+        fiche = {'portee': 'appellation', 'rendements': {'valeurs': valeurs}}
+        self.assertEqual(table.rendements_couleur(fiche, 'rouge')[0], {'rendement': 42.0, 'rendement_butoir': 45.0})
+
+    def test_encepagement_une_phrase_par_couleur(self):
+        # Mâcon V 1° : les cépages blancs ne passent pas aux rouges et rosés.
+        s = ('1°- Encépagement\nLes vins rouges et rosés sont issus des cépages suivants : gamay N, pinot noir N. Lorsque le nom de '
+             'l’appellation est suivi par une dénomination géographique complémentaire, les vins rouges et rosés sont issus du cépage '
+             'suivant : gamay N.\nLes vins blancs sont issus des cépages suivants :\n- cépage principal : chardonnay B\n'
+             '- cépages accessoires : aligoté B, pinot gris G.')
+        blocs = champs.encepagement(s)
+        self.assertEqual([b['couleurs'] for b in blocs], [['rouge', 'rose'], ['blanc']])
+        self.assertEqual([c['nom'] for c in blocs[0]['cepages']], ['gamay', 'pinot noir'])
+        self.assertEqual([c['nom'] for c in blocs[1]['principaux']], ['chardonnay'])
+
 
 if __name__ == '__main__':
     unittest.main()

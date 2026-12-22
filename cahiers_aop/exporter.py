@@ -126,6 +126,7 @@ def lignes_de_la_denomination(valeurs, nom, mere):
     for alias in re.split(r'\s+ou\s+', mere):  # « Vin de Savoie ou Savoie »
         if CHM.n(nom).startswith(CHM.n(alias) + ' '):
             cible.add(CHM.n(nom)[len(CHM.n(alias)) + 1:])
+    cible |= {'cru ' + c for c in cible}  # « Côtes de Provence Ste-Victoire » ↔ « Cru Sainte-Victoire »
     out = {}
     for cle, lignes in valeurs.items():
         garde = []
