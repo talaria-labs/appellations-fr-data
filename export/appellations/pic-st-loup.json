@@ -10,7 +10,7 @@
   "id_appellation": "833",
   "appellation": "Pic Saint-Loup"
  },
- "date_export": "2026-12-15T20:17:57+00:00",
+ "date_export": "2027-01-02T04:18:58+00:00",
  "statut": "trouve",
  "motif": null,
  "cahier": {
@@ -188,8 +188,16 @@
       "hl_ha": 45.0
      },
      {
-      "libelle": "Vignes en 3ème feuille et en 4ème feuille (vins rosés) Vignes en 4ème feuille et 5ème feuille (vins rouges) Vignes en 6ème feuille (vins rouges)",
+      "libelle": "Vignes en 3ème feuille et en 4ème feuille (vins rosés)",
       "hl_ha": 25.0
+     },
+     {
+      "libelle": "Vignes en 4ème feuille et 5ème feuille (vins rouges)",
+      "hl_ha": 25.0
+     },
+     {
+      "libelle": "Vignes en 6ème feuille (vins rouges)",
+      "hl_ha": 35.0
      }
     ],
     "rendement_butoir": [
@@ -198,8 +206,16 @@
       "hl_ha": 50.0
      },
      {
-      "libelle": "Vignes en 3ème feuille et en 4ème feuille (vins rosés) Vignes en 4ème feuille et 5ème feuille (vins rouges) Vignes en 6ème feuille (vins rouges)",
+      "libelle": "Vignes en 3ème feuille et en 4ème feuille (vins rosés)",
       "hl_ha": 30.0
+     },
+     {
+      "libelle": "Vignes en 4ème feuille et 5ème feuille (vins rouges)",
+      "hl_ha": 30.0
+     },
+     {
+      "libelle": "Vignes en 6ème feuille (vins rouges)",
+      "hl_ha": 42.0
      }
     ]
    },

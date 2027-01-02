@@ -10,7 +10,7 @@
   "id_appellation": "583",
   "appellation": "Mâcon"
  },
- "date_export": "2026-12-15T20:17:57+00:00",
+ "date_export": "2027-01-02T04:18:58+00:00",
  "statut": "trouve",
  "motif": null,
  "cahier": {
@@ -178,6 +178,22 @@
      "couleurs": [
       "rouge",
       "rose"
+     ],
+     "cepages": [
+      {
+       "nom": "gamay",
+       "couleur_baie": "N"
+      },
+      {
+       "nom": "pinot noir",
+       "couleur_baie": "N"
+      }
+     ]
+    },
+    {
+     "contexte": "Les vins blancs sont issus des cépages suivants : - cépage principal : chardonnay B - cépages accessoires : aligoté B, pinot blanc B, pinot gris G, et les variétés melon B, sacy B, sous réserve de la ",
+     "couleurs": [
+      "blanc"
      ],
      "sous_convention": [
       {

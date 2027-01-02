@@ -10,7 +10,7 @@
   "id_appellation": "257",
   "appellation": "Languedoc"
  },
- "date_export": "2026-12-15T20:17:57+00:00",
+ "date_export": "2027-01-02T04:18:58+00:00",
  "statut": "trouve",
  "motif": null,
  "cahier": {
@@ -126,14 +126,38 @@
    "valeurs": {
     "rendement": [
      {
-      "libelle": "Rendement Rendement butoir ÂGE DE LA VIGNE                   Maximum en hectolitres par hectare Vignes en 5ème feuille Vignes à partir de la 6ème feuille Vignes dont la densité est supérieure ou égale à 4000 pieds/ha et strictement inférieure à 4400 pieds par hectare Vignes dont la densité est supérieure ou égale à 3300 pieds/ha et strictement inférieure à 4000 pieds par hectare",
+      "libelle": "Vignes en 5ème feuille",
       "hl_ha": 35.0
+     },
+     {
+      "libelle": "Vignes à partir de la 6ème feuille",
+      "hl_ha": 42.0
+     },
+     {
+      "libelle": "Vignes dont la densité est supérieure ou égale à 4000 pieds/ha et strictement inférieure à 4400 pieds par hectare",
+      "hl_ha": 38.0
+     },
+     {
+      "libelle": "Vignes dont la densité est supérieure ou égale à 3300 pieds/ha et strictement inférieure à 4000 pieds par hectare",
+      "hl_ha": 32.0
      }
     ],
     "rendement_butoir": [
      {
-      "libelle": "Rendement Rendement butoir ÂGE DE LA VIGNE                   Maximum en hectolitres par hectare Vignes en 5ème feuille Vignes à partir de la 6ème feuille Vignes dont la densité est supérieure ou égale à 4000 pieds/ha et strictement inférieure à 4400 pieds par hectare Vignes dont la densité est supérieure ou égale à 3300 pieds/ha et strictement inférieure à 4000 pieds par hectare",
+      "libelle": "Vignes en 5ème feuille",
       "hl_ha": 45.0
+     },
+     {
+      "libelle": "Vignes à partir de la 6ème feuille",
+      "hl_ha": 45.0
+     },
+     {
+      "libelle": "Vignes dont la densité est supérieure ou égale à 4000 pieds/ha et strictement inférieure à 4400 pieds par hectare",
+      "hl_ha": 41.0
+     },
+     {
+      "libelle": "Vignes dont la densité est supérieure ou égale à 3300 pieds/ha et strictement inférieure à 4000 pieds par hectare",
+      "hl_ha": 34.0
      }
     ]
    },
